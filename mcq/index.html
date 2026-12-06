@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHEM 50 Final: Homework MCQ Drill</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: grid of problem-type cards, each = spot line, boxed formula, numbered steps, slip/fix */
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --fg: #1b2230; --muted: #6a7384;
+  --line: #dde1e8; --accent: #1f5fa8; --box: #eef3fa; --warn: #a2471d; --ok: #1e7a45; --okbg: #e6f4ec; --badbg: #fbece6;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --card: #1a2029; --fg: #e5e9f0; --muted: #98a2b3;
+  --line: #2c3442; --accent: #7fb0ec; --box: #1f2a3a; --warn: #f0a07a; --ok: #6fd39a; --okbg: #173325; --badbg: #3a2219; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --card: #1a2029; --fg: #e5e9f0; --muted: #98a2b3;
+  --line: #2c3442; --accent: #7fb0ec; --box: #1f2a3a; --warn: #f0a07a; --ok: #6fd39a; --okbg: #173325; --badbg: #3a2219; color-scheme: dark }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-size: 1.5rem; margin: 0 0 4px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+h2.sec { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 26px 0 10px; }
+@media (max-width: 400px) { .grid { grid-template-columns: 1fr; } }
+.spot { color: var(--muted); font-size: .88rem; margin: 0; }
+.f { background: var(--box); border-radius: 6px; padding: 7px 10px; font-family: var(--mono); font-weight: 600; font-size: .95rem; overflow-x: auto; white-space: nowrap; }
+.f div + div { margin-top: 3px; }
+ol { margin: 0; padding-left: 20px; display: grid; gap: 2px; }
+.slip { color: var(--warn); font-size: .87rem; margin: 0; }
+.slip b { font-weight: 600; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+td { padding: 3px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:first-child { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+mark { background: var(--box); color: var(--accent); }
+.ex { font-size: .87rem; border-top: 1px dashed var(--line); padding-top: 6px; margin: 0; }
+.ex b { font-weight: 600; }
+.sets { font-size: .8rem; color: var(--accent); margin: 0; font-weight: 600; }
+.tag { font-family: var(--mono); font-size: .78rem; color: var(--accent); font-weight: 600; margin-right: 4px; }
+.wide { grid-column: 1 / -1; }
+nav.jump { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .9rem; margin: 0 0 4px; }
+nav.jump a { color: var(--accent); }
+.tabs { display: flex; gap: 6px; margin: 0 0 12px; flex-wrap: wrap; }
+.tabs button { font: inherit; font-weight: 600; padding: 7px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--accent); color: var(--card); border-color: var(--accent); }
+.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .sheet { columns: 1; font-size: 13px; } }
+[hidden] { display: none !important; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 12px; }
+.bar label { font-weight: 600; }
+.bar select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); }
+.seg { display: flex; gap: 4px; }
+.seg button, .qbtn, .nav button { font: inherit; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); cursor: pointer; }
+.seg button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.qcard { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; max-width: 760px; display: grid; gap: 10px; }
+.qmeta { color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.qtext { font-weight: 600; margin: 0; }
+.opts { display: grid; gap: 6px; }
+.qbtn { text-align: left; display: flex; gap: 8px; }
+.qbtn:hover:not(:disabled) { border-color: var(--accent); }
+.qbtn:disabled { cursor: default; }
+.qbtn .L { font-family: var(--mono); font-weight: 600; }
+.qbtn.right { border-color: var(--ok); background: var(--okbg); }
+.qbtn.wrong { border-color: var(--warn); background: var(--badbg); }
+.why { margin: 0; padding: 8px 10px; background: var(--box); border-radius: 6px; }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav button.primary { background: var(--accent); color: var(--card); border-color: var(--accent); font-weight: 600; }
+.qlist { display: grid; gap: 10px; max-width: 760px; }
+.qlist .opt { padding: 2px 0; }
+.qlist .opt.right { color: var(--ok); font-weight: 600; }
+table.hw9 th { text-align: left; padding: 4px 6px; border-bottom: 2px solid var(--line); font-size: .85rem; color: var(--muted); }
+table.hw9 td:first-child { font-family: var(--mono); }
+table.hw9 td:nth-child(2) { font-family: var(--mono); font-weight: 600; color: var(--accent); }
+table.hw9 td:nth-child(4) { font-family: var(--sans); font-weight: 400; white-space: normal; }
+table.hw9 td:nth-child(3) { white-space: nowrap; }
+.kr { display: grid; grid-template-columns: 46% 1fr; gap: 6px; padding: 4px 2px; border-bottom: 1px solid #e3e6ea; break-inside: avoid; }
+.kk { color: #5b6472; }
+.ka span { color: #8a94a6; font-weight: 400; }
+.alist { display: grid; gap: 4px 24px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.alist h3 { grid-column: 1 / -1; margin: 14px 0 2px; font-size: 1rem; color: var(--accent); }
+.ar { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 6px; padding: 3px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.ar .n { color: var(--muted); font-family: var(--mono); }
+.ar .t { color: var(--muted); }
+.ar .t b { color: var(--fg); font-weight: 600; }
+.ar .L { font-family: var(--mono); font-weight: 700; color: var(--warn); font-size: 1.05rem; }
+.flag { color: var(--warn); }
+.notes { max-width: 760px; }
+.notes li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>CHEM 50 Final: Homework MCQs</h1>
+<p class="sub">107 questions: HW 1, 2, 4–11 (#11–20 of each) + Quantum set #1–7. Wording and letters exactly as on the homework, since exam MCQs come straight from it with the same letters. Answer key is Claude-made, not the professor's.</p>
+<div class="tabs" role="group" aria-label="View"><button type="button" id="tab-mcq" aria-pressed="true">MCQ drill</button><button type="button" id="tab-keys" aria-pressed="false">Answer list</button><button type="button" id="tab-notes" aria-pressed="false">Notes</button></div>
+<div id="mcq-view">
+<div class="bar">
+  <label for="mcq-set">Set</label>
+  <select id="mcq-set"><option value="">All (107)</option><option>HW 1</option><option>HW 2</option><option>HW 4</option><option>HW 5</option><option>HW 6</option><option>HW 7</option><option>HW 8</option><option>Quantum set</option><option>HW 9</option><option>HW 10</option><option>HW 11</option></select>
+  <label for="mcq-order">Order</label>
+  <select id="mcq-order"><option value="shuffle">Shuffled</option><option value="in">In order</option></select>
+  <div class="seg" role="group" aria-label="Mode"><button type="button" id="mode-drill" aria-pressed="true">Drill</button><button type="button" id="mode-list" aria-pressed="false">All answers</button></div>
+</div>
+<div id="drill"></div>
+<div id="mcq-list" hidden></div>
+</div>
+<div id="keys-view" hidden><div class="alist" id="alist"></div></div>
+<div id="notes-view" hidden><div class="notes">
+<h3>Where each set came from</h3>
+<ul>
+<li>HW 1 (atoms, ions, naming), HW 2 (molar mass, balancing), HW 4 (thermochemistry), HW 5 (liquids and IMFs), HW 6 (solutions, colligative): from photos of the homework.</li>
+<li>HW 4, 5, 6 numbers are assumed from course order (the photos don't show the HW number). The topics are right either way.</li>
+<li>HW 7–11 and the Quantum set: same questions as the Exam III and HW 10/11 drills.</li>
+<li><b>HW 3 is not here.</b> Nobody had photos of it.</li>
+</ul>
+<h3>Answers that differ from the circled ones in the photos</h3>
+<ul>
+<li class="flag">HW 2 #19: <b>A</b> (¼ as many He atoms), not E.</li>
+<li class="flag">HW 2 #20: <b>D</b> (4× as many Ne atoms), not C.</li>
+<li class="flag">HW 6 #14: <b>E</b> (K₂CO₃, i·m = 0.45), not C (0.40).</li>
+<li class="flag">HW 6 #15: <b>D</b> (K₂CO₃, i·m = 0.75), not A (0.60).</li>
+</ul>
+<h3>Watch out</h3>
+<ul>
+<li>HW 1 #15: as printed, B and C also both have 80 protons, so choice C is also true. A is the intended answer.</li>
+<li>HW 5 #14 and HW 6 #19 are the same true statement (H-bonds &gt; dipole-dipole) at different letters: A on HW 5, D on HW 6.</li>
+<li>HW 5 #11: the homework logic is H-bonding (CH₃OH), even though real CH₃CN boils a bit higher.</li>
+<li>HW 10 #16 (sulfate): C is the formal-charge-minimized answer; B if the class uses the octet form.</li>
+<li>Cut off in photos: HW 6 #11 choice A (reads as H₂O) and the first words of HW 6 #18. Answers don't depend on them.</li>
+</ul>
+</div></div>
+</div>
+<script>
+var MCQ=[
+{s:"HW 1",n:11,q:"Which of the following are isotopes?",o:["¹²C and ¹²CO","¹⁴C and ¹⁴N","¹⁴N and ¹⁴N³⁻","¹⁴C and ¹³C","¹⁴N and ¹⁴N₂"],a:3,w:"Isotopes = same element (same protons), different mass. Both are carbon."},
+{s:"HW 1",n:12,q:"Complete the chart, left to right: isotope ¹⁴N → mass number, protons, neutrons, electrons.",o:["14, 7, 14, 7","7, 14, 7, 7","14, 7, 7, 7","7, 7, 7, 7","Some other answer"],a:2,w:"Mass 14. N = 7 protons. Neutrons = 14 − 7 = 7. Neutral → 7 electrons."},
+{s:"HW 1",n:13,q:"Complete the chart, left to right: ion ⁴⁰Ca²⁺ → mass number, protons, neutrons, electrons.",o:["40, 20, 20, 20","20, 40, 20, 22","40, 20, 20, 18","40, 20, 20, 22","20, 20, 40, 20"],a:2,w:"Ca = 20 protons, 40 − 20 = 20 neutrons, 2+ means 2 electrons lost → 18."},
+{s:"HW 1",n:14,q:"Complete the chart: isotope ?, mass number ?, with 40 protons, 57 neutrons, 40 electrons.",o:["⁵⁷La, 40","⁹⁷Zr, 97","⁸⁰Hg, 97","⁴⁰Zr, 57","⁹⁷Bk, 80"],a:1,w:"40 protons = Zr. Mass = 40 + 57 = 97."},
+{s:"HW 1",n:15,q:"Four atoms (protons / neutrons / electrons): A 79/118/79, B 80/120/80, C 80/118/80, D 79/120/79. Which atoms represent the same element?",o:["A and D represent the same element","A and B represent the same element","B and C represent the same element","C and D represent the same element","A and C represent the same element"],a:0,w:"Same element = same protons. A and D both have 79. Note: as printed, B and C both have 80, so C is also true. Pick A unless told otherwise."},
+{s:"HW 1",n:16,q:"An anion is defined as",o:["a group of stable atoms.","an atom or group of atoms with a net positive charge.","a charged atom or group of atoms with a net negative charge.","a stable atom."],a:2,w:"Anion = negative. Cation = positive."},
+{s:"HW 1",n:17,q:"What are the ions present in the compound CO₂?",o:["C²⁺, O²⁻","C²⁺, 2 O⁻","C²⁺, O₂²⁻","C⁴⁺, 2 O²⁻","no ions present"],a:4,w:"C and O are both nonmetals → covalent molecule, no ions."},
+{s:"HW 1",n:18,q:"What is the formula for the ionic compound containing calcium ions and nitrate ions?",o:["Ca₂NO₂","CaNO₃","Ca(NO₃)₂","Ca₃N₂","Ca₂NO₃"],a:2,w:"Ca²⁺ needs two NO₃⁻ to balance. Keep nitrate whole in parentheses."},
+{s:"HW 1",n:19,q:"What is the ion ClO₄⁻ named?",o:["chloride ion","perchlorite ion","perchlorate ion","hypochlorite ion","chlorite ion"],a:2,w:"ClO₃⁻ = chlorate. One more O → perchlorate."},
+{s:"HW 1",n:20,q:"What is the formula for the ionic compound containing barium ions and sulfate ions?",o:["Ba₂SO₄","BaSO₄","Ba(SO₄)₂","Ba₃S₂","BaS"],a:1,w:"Ba²⁺ and SO₄²⁻ cancel 1:1."},
+{s:"HW 2",n:11,q:"Calculate the molar mass of Ba(NO₃)₂.",o:["398.6 g/mol","261.3 g/mol","247.3 g/mol","323.3 g/mol","199.3 g/mol"],a:1,w:"137.33 + 2(14.01) + 6(16.00) = 261.35."},
+{s:"HW 2",n:12,q:"Which one of the following is an example of a balanced chemical reaction?",o:["HCl + KMnO₄ → Cl₂ + MnO₂ + H₂O + KCl","HCl + KMnO₄ → Cl₂ + MnO₂ + 2H₂O + KCl","8HCl + 2KMnO₄ → 3Cl₂ + 2MnO₂ + 4H₂O + 2KCl","6HCl + 2KMnO₄ → 2Cl₂ + 2MnO₂ + 4H₂O + 2KCl","2HCl + 2KMnO₄ → Cl₂ + MnO₂ + 2H₂O + 2KCl"],a:2,w:"Count C: H 8 = 8, Cl 8 = 6 + 2, K 2 = 2, Mn 2 = 2, O 8 = 4 + 4."},
+{s:"HW 2",n:13,q:"What is the coefficient of H₂O when the following equation is properly balanced?  Al₄C₃ + H₂O → Al(OH)₃ + CH₄",o:["3","6","12","24","4"],a:2,w:"Al₄C₃ + 12H₂O → 4Al(OH)₃ + 3CH₄. 4 Al(OH)₃ need 12 O → 12 H₂O."},
+{s:"HW 2",n:14,q:"When balanced, the coefficient of O₂ in the following equation is  C₂H₄ + O₂ → CO₂ + H₂O",o:["6","1","4","2","3"],a:4,w:"C₂H₄ + 3O₂ → 2CO₂ + 2H₂O. O: 4 + 2 = 6 → 3 O₂."},
+{s:"HW 2",n:15,q:"What is the coefficient of H₂SO₄ when the following equation is properly balanced?  Ca₃(PO₄)₂ + H₂SO₄ → CaSO₄ + H₃PO₄",o:["3","11","8","10","none of these"],a:0,w:"Ca₃(PO₄)₂ + 3H₂SO₄ → 3CaSO₄ + 2H₃PO₄. 3 Ca → 3 CaSO₄ → 3 SO₄."},
+{s:"HW 2",n:16,q:"Ammonia reacts with hydrochloric acid to produce ammonium chloride. Identify the balanced reaction that describes this process.",o:["NH₄⁺ + 2HCl → NH₄Cl₂","NH₃ + HCl → NH₄Cl","NH₄⁺ + HCl → NH₄Cl + H","NH₃ + 2HCl → NH₄Cl₂","NH₃ + 2HCl → NH₄Cl + H"],a:1,w:"Ammonia is NH₃; it takes one H⁺ from HCl → NH₄Cl."},
+{s:"HW 2",n:17,q:"A covalent bond is best described as",o:["a bond between two polyatomic ions.","the transfer of electrons.","a bond between a metal and a polyatomic ion.","a bond between a metal and a nonmetal.","the sharing of electrons between atoms."],a:4,w:"Covalent = shared electrons (nonmetals). Transfer / metal + nonmetal = ionic."},
+{s:"HW 2",n:18,q:"Give a possible molecular formula for the empirical formula of C₂H₅N.",o:["C₆H₁₅N","C₄H₁₀N₂","C₄H₁₀N","C₅H₁₀N₂","C₄H₅N₂"],a:1,w:"Molecular = whole-number multiple of every subscript. × 2 → C₄H₁₀N₂."},
+{s:"HW 2",n:19,q:"An atom of helium has a mass about four times greater than that of an atom of hydrogen. Which choice makes the correct comparison of the relative numbers of helium and hydrogen atoms in equal masses of the two elements?",o:["There are about one-fourth as many helium atoms as hydrogen atoms.","There are about four times as many helium atoms as hydrogen atoms.","There are about half as many helium atoms as hydrogen atoms.","There are about two times as many helium atoms as hydrogen atoms.","The number of helium and hydrogen atoms is the same."],a:0,w:"Same grams, each He weighs 4× more → only ¼ as many He atoms. (Circled answer in the photos was E: that is wrong.)",f:"E"},
+{s:"HW 2",n:20,q:"An atom of bromine has a mass about four times greater than that of an atom of neon. Which choice makes the correct comparison of the relative numbers of bromine and neon atoms in 1,000 g of each element?",o:["There are four times as many bromine atoms as neon atoms.","There are one thousand times as many neon atoms as bromine atoms.","The number of bromine and neon atoms is the same.","There are four times as many neon atoms as bromine atoms.","There are one thousand times as many bromine atoms as neon atoms."],a:3,w:"Heavier atom → fewer atoms per gram. Ne is 4× lighter → 4× as many Ne atoms. (Circled answer in the photos was C: that is wrong.)",f:"C"},
+{s:"HW 4",n:11,q:"Identify the fact that is FALSE about the law of conservation of energy.",o:["Energy can be transferred to different forms.","Energy can be transferred between the system and surroundings.","Energy cannot be transferred from one object to another.","Energy can be neither created nor destroyed.","Potential energy could be transferred to kinetic energy."],a:2,w:"Energy moves between objects all the time (that's heat and work). It just can't be created or destroyed."},
+{s:"HW 4",n:12,q:"Which statement is FALSE?",o:["ΔH_rxn is the heat of reaction.","Endothermic has a positive ΔH.","Enthalpy is the sum of a system's internal energy and the product of pressure and volume.","ΔE_rxn is a measure of the total energy change.","An endothermic reaction gives off heat to the surroundings."],a:4,w:"Endothermic ABSORBS heat from the surroundings. Exothermic gives it off."},
+{s:"HW 4",n:13,q:"Which of the following signs on q and w represent a system that is doing work on the surroundings, as well as losing heat to the surroundings?",o:["q = −, w = −","q = +, w = +","q = +, w = −","q = −, w = +","None of these represent the system referenced above."],a:0,w:"Signs are from the system's view: anything leaving the system is −. Work out → w −, heat out → q −."},
+{s:"HW 4",n:14,q:"Three separate 3.5 g blocks of Al, Cu, and Fe at 25 °C each absorb 0.505 kJ of heat. Which block reaches the highest temperature? Specific heats: Al 0.900, Cu 0.385, Fe 0.444 J/g·°C.",o:["Fe and Cu","Fe","Al","Al and Cu","Cu"],a:4,w:"ΔT = q / (m·c). Same q and m → smallest c gets the biggest ΔT → Cu."},
+{s:"HW 4",n:15,q:"A 50.0 g block of silver (c = 0.2350 J/g·°C) at 100 °C is placed in contact with a 50.0 g block of iron (c = 0.4494 J/g·°C) at 0 °C, insulated from everything else. The final temperature of the two blocks",o:["will be exactly 50 °C.","is unrelated to the composition of the blocks.","will be higher than 50 °C.","will be lower than 50 °C.","cannot be predicted."],a:3,w:"Iron has the higher specific heat, so it resists change more → final T lands closer to iron's 0 °C. Tf = (0.2350·100)/(0.2350 + 0.4494) = 34 °C."},
+{s:"HW 4",n:16,q:"Which of the following processes is exothermic?",o:["CO₂(g) + 2H₂O(l) → CH₄(g) + 2O₂(g)","CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)","6H₂O(g) + 4CO₂(g) → 2C₂H₆(g) + 7O₂(g)","CO₂(s) → CO₂(g)","H₂O(l) → H₂O(g)"],a:1,w:"Combustion releases heat. A and C are combustion run backwards; D and E are phase changes that absorb heat."},
+{s:"HW 4",n:17,q:"An endothermic reaction causes the surroundings to",o:["decrease in temperature.","warm up.","become acidic.","release CO₂.","condense."],a:0,w:"The reaction pulls heat out of the surroundings, so they cool (cold pack)."},
+{s:"HW 4",n:18,q:"Heat is",o:["a measure of temperature.","a measure of thermal energy.","a measure of the change in temperature.","a measure of thermal energy transferred between two bodies at different temperature."],a:3,w:"Heat = energy in transit because of a temperature difference, not the energy an object holds."},
+{s:"HW 4",n:19,q:"Which of the following signs on q and w represent the surroundings that is doing work on the system, as well as losing heat to the surroundings?",o:["q = −, w = −","q = −, w = +","q = +, w = +","q = +, w = −","None of these represent the system referenced above."],a:1,w:"System's view: work done ON the system → w +. System losing heat to the surroundings → q −. (Compare #13: both out = both −.)"},
+{s:"HW 4",n:20,q:"Two aqueous solutions are both at room temperature and are then mixed in a coffee cup calorimeter. The reaction causes the temperature of the resulting solution to fall below room temperature. Which of the following statements is TRUE?",o:["The products have a lower potential energy than the reactants.","This type of experiment will provide data to calculate ΔE_rxn.","Energy is leaving the system during reaction.","The reaction is exothermic.","None of the above statements is true."],a:4,w:"T falls → endothermic: energy flows INTO the reaction, products are higher in energy. Coffee cup = constant P → gives ΔH, not ΔE. So A–D are all false."},
+{s:"HW 5",n:11,q:"Identify the compound with the highest boiling point.",o:["CH₃OH","CH₃CN","CH₃CH₂CH₃","CH₃CHO","CH₃OCH₃"],a:0,w:"Only CH₃OH has an O–H → hydrogen bonding → strongest IMF. (Real data: CH₃CN actually boils higher, 82 vs 65 °C, but the homework logic is H-bonding.)"},
+{s:"HW 5",n:12,q:"Which one of the following substances is expected to have the lowest melting point?",o:["CsI","BrI","LiI","NaI","RbI"],a:1,w:"BrI (IBr) is two nonmetals → molecular, weak IMF. All the others are ionic solids with high melting points."},
+{s:"HW 5",n:13,q:"Which one of the following substances should exhibit hydrogen bonding in the liquid state?",o:["PH₃","CH₄","H₂S","H₂","NH₃"],a:4,w:"H-bonding needs H attached to N, O, or F. Only NH₃."},
+{s:"HW 5",n:14,q:"Which of the following statements is TRUE?",o:["Hydrogen bonds are stronger than dipole-dipole forces.","Intermolecular forces hold the atoms in molecules together.","Vapor pressure decreases with temperature.","Dispersion forces are generally stronger than dipole-dipole forces.","Hydrogen bonds are stronger than covalent bonds."],a:0,w:"H-bond is the strongest dipole-dipole type. B is intramolecular (bonds). VP rises with T. Covalent bonds beat any IMF. (Same statements as HW 6 #19, but there the answer is D.)"},
+{s:"HW 5",n:15,q:"Arrange in order of increasing boiling point: CH₃CH₂OH, HOCH₂CH₂OH, CH₃CH₂Cl, ClCH₂CH₂OH",o:["CH₃CH₂Cl < ClCH₂CH₂OH < CH₃CH₂OH < HOCH₂CH₂OH","CH₃CH₂Cl < CH₃CH₂OH < ClCH₂CH₂OH < HOCH₂CH₂OH","CH₃CH₂OH < CH₃CH₂Cl < HOCH₂CH₂OH < ClCH₂CH₂OH","CH₃CH₂OH < HOCH₂CH₂OH < CH₃CH₂Cl < ClCH₂CH₂OH","CH₃CH₂OH < ClCH₂CH₂OH < CH₃CH₂Cl < HOCH₂CH₂OH"],a:1,w:"No OH (CH₃CH₂Cl) lowest. One OH: ethanol < the heavier ClCH₂CH₂OH. Two OH groups (HOCH₂CH₂OH) highest."},
+{s:"HW 5",n:16,q:"Place the following substances in order of increasing vapor pressure at a given temperature: SF₆, SiH₄, SBr₄",o:["SiH₄ < SF₆ < SBr₄","SF₆ < SBr₄ < SiH₄","SBr₄ < SF₆ < SiH₄","SF₆ < SiH₄ < SBr₄","SiH₄ < SBr₄ < SF₆"],a:2,w:"All nonpolar → dispersion only → heavier = stickier = lower VP. SBr₄ (272) < SF₆ (146) < SiH₄ (32)."},
+{s:"HW 5",n:17,q:"Place the following substances in order of decreasing vapor pressure at a given temperature: PF₅, BrF₃, CF₄",o:["BrF₃ > CF₄ > PF₅","BrF₃ > PF₅ > CF₄","CF₄ > PF₅ > BrF₃","PF₅ > BrF₃ > CF₄","CF₄ > BrF₃ > PF₅"],a:2,w:"CF₄ and PF₅ nonpolar: lighter CF₄ evaporates more. BrF₃ is polar (T-shaped) and heaviest → lowest VP."},
+{s:"HW 5",n:18,q:"Which of the following characteristics indicates the presence of weak intermolecular forces in a liquid?",o:["a low heat of vaporization","a high critical temperature","a high boiling point","a low vapor pressure","None of the above."],a:0,w:"Weak IMF → easy to pull apart → little energy to vaporize. B, C, D all mean strong IMF."},
+{s:"HW 5",n:19,q:"The intermolecular forces present in CH₃NH₂ include which of the following?  I. dipole-dipole  II. ion-dipole  III. dispersion  IV. hydrogen bonding",o:["II and IV","I and III","I, II, III, and IV","I, III, and IV","I and II"],a:3,w:"Polar, has N–H → dipole-dipole + H-bonding; every molecule has dispersion. No ions → no ion-dipole."},
+{s:"HW 5",n:20,q:"Each of the following substances is a liquid at −50 °C. Place these liquids in order of increasing vapor pressure: dimethyl ether (CH₃OCH₃), propane (C₃H₈), and ethanol (CH₃CH₂OH).",o:["propane < dimethyl ether < ethanol","propane < ethanol < dimethyl ether","ethanol < propane < dimethyl ether","ethanol < dimethyl ether < propane","dimethyl ether < ethanol < propane"],a:3,w:"Strongest IMF = lowest VP. Ethanol (H-bond) < dimethyl ether (dipole) < propane (dispersion only)."},
+{s:"HW 6",n:11,q:"Which of the following compounds should be soluble in CCl₄? (Choice A is cut off in the photo; it reads like H₂O.)",o:["H₂O","C₈H₁₈","NaCl","NaOH","None of these"],a:1,w:"Like dissolves like. CCl₄ is nonpolar → dissolves nonpolar octane. Water and ionic solids don't."},
+{s:"HW 6",n:12,q:"According to Raoult's law, which statement is false?",o:["The greater the pressure of a gas over a solution the greater its solubility.","The vapor pressure of a solvent over a solution decreases as its mole fraction increases.","The vapor pressure of a solvent over a solution is less than that of a pure solvent.","The solubility of a gas increases as the temperature decreases.","Ionic solutes dissociate in solution causing an enhancement of all colligative properties."],a:1,w:"P_solvent = X_solvent · P°. More solvent (higher X) → HIGHER vapor pressure, not lower."},
+{s:"HW 6",n:13,q:"Consider a solution made from a nonvolatile solute and a volatile solvent. Which statement is true?",o:["The freezing point of the solution is always greater than the freezing point of the pure solvent.","The boiling point of the solution is always greater than the boiling point of the pure solvent.","The vapor pressure of the solution is always greater than the vapor pressure of the pure solvent."],a:1,w:"Solute raises boiling point, lowers freezing point, lowers vapor pressure."},
+{s:"HW 6",n:14,q:"Which of the following aqueous solutions has the highest boiling point (assume 100% dissociation for all soluble ionic compounds)?",o:["0.18 m NaCl","0.11 m Na₂SO₄","0.10 m Al(NO₃)₃","0.35 m C₆H₁₂O₆","0.15 m K₂CO₃"],a:4,w:"Compare i × m: NaCl 2 × 0.18 = 0.36; Na₂SO₄ 3 × 0.11 = 0.33; Al(NO₃)₃ 4 × 0.10 = 0.40; glucose 1 × 0.35 = 0.35; K₂CO₃ 3 × 0.15 = 0.45 → biggest. (Circled answer in the photos was C: that is wrong.)",f:"C"},
+{s:"HW 6",n:15,q:"Which of the following aqueous solutions has the highest osmotic pressure at 25 °C (assume 100% dissociation for all soluble ionic compounds)?",o:["0.30 m NH₄NO₃","0.45 m C₁₂H₂₂O₁₁","0.20 m KI","0.25 m K₂CO₃","0.15 m K₃PO₄"],a:3,w:"i × m: NH₄NO₃ 2 × 0.30 = 0.60; sucrose 0.45; KI 0.40; K₂CO₃ 3 × 0.25 = 0.75; K₃PO₄ 4 × 0.15 = 0.60. Keep NH₄⁺ and PO₄³⁻ whole. (Circled answer in the photos was A: that is wrong.)",f:"A"},
+{s:"HW 6",n:16,q:"Arrange the following aqueous solutions in order of increasing boiling points: 0.050 m Mg(NO₃)₂; 0.100 m ethanol; 0.090 m NaCl.",o:["ethanol < Mg(NO₃)₂ < NaCl","NaCl < ethanol < Mg(NO₃)₂","Mg(NO₃)₂ < NaCl < ethanol","ethanol < NaCl < Mg(NO₃)₂","Mg(NO₃)₂ < ethanol < NaCl"],a:0,w:"i × m: ethanol 0.100, Mg(NO₃)₂ 3 × 0.050 = 0.150, NaCl 2 × 0.090 = 0.180."},
+{s:"HW 6",n:17,q:"Which of the following statements is TRUE?",o:["In general, the solubility of a gas in water decreases with increasing temperature.","The solubility of an ionic solid in water decreases with increasing temperature.","In general, the solubility of a solid in water decreases with increasing temperature.","The solubility of a gas in water usually increases with decreasing pressure.","None of the above statements is true."],a:0,w:"Warm soda goes flat: gases escape as T rises. Solids usually dissolve MORE when hot; gases dissolve more at HIGHER pressure."},
+{s:"HW 6",n:18,q:"Choose the solvent below that would show the smallest amount of freezing point depression when used to make a (same molality) nonelectrolyte solution. (First line cut off in the photo.)",o:["carbon tetrachloride, Kf = 29.9 °C/m","chloroform, Kf = 4.70 °C/m","benzene, Kf = 5.12 °C/m","diethyl ether, Kf = 1.79 °C/m","ethanol, Kf = 1.99 °C/m"],a:3,w:"ΔTf = i·Kf·m. Same i and m → smallest Kf gives smallest drop → diethyl ether."},
+{s:"HW 6",n:19,q:"Which of the following statements is TRUE?",o:["Intermolecular forces hold the atoms in molecules together.","Dispersion forces are generally stronger than dipole-dipole forces.","Hydrogen bonds are stronger than covalent bonds.","Hydrogen bonds are stronger than dipole-dipole forces.","Vapor pressure decreases with temperature."],a:3,w:"Same idea as HW 5 #14, different letter: here it's D. Learn the statement, not the letter."},
+{s:"HW 6",n:20,q:"Place the following substances in order of decreasing vapor pressure at a given temperature: NaCl, CH₃OH, OF₂",o:["CH₃OH > OF₂ > NaCl","OF₂ > CH₃OH > NaCl","NaCl > CH₃OH > OF₂","NaCl > OF₂ > CH₃OH","OF₂ > NaCl > CH₃OH"],a:1,w:"Weakest attractions evaporate most: OF₂ (weak dipole) > CH₃OH (H-bond) > NaCl (ionic, basically no VP)."},
+{s:"HW 7",n:11,q:"Which of the following describes Dalton's Law?",o:["The temperature of a gas is proportional to its volume.","The total pressure of a gas mixture is the sum of the partial pressures of each gas in the mixture.","Only one variable can be changed from an initial state to a final state for a gas.","The pressure of a gas is proportional to its volume."],a:1,w:"Dalton = partial pressures add up: P_total = P_A + P_B + …"},
+{s:"HW 7",n:12,q:"If equal masses of O₂(g) and HBr(g) are in separate containers of equal volume and temperature, which one of these statements is true?",o:["The average kinetic energy of HBr molecules is greater than that of O₂ molecules.","The average velocity of the O₂ molecules is less than that of the HBr molecules.","The pressure in the O₂ container is greater than that in the HBr container.","There are more HBr molecules than O₂ molecules.","The pressures of both gases are the same."],a:2,w:"Same grams, but O₂ (32) is lighter than HBr (80.9), so more moles of O₂ → higher P. Same T → same KE; lighter O₂ is faster."},
+{s:"HW 7",n:13,q:"Using the graph (speed distributions at the same T: curve D is tallest and peaks at the lowest speed; A is the flattest, peaking near 1100 m/s), determine the gas that has the lowest density at STP.",o:["A","B","C","D","All of the gases have the same density at STP."],a:0,w:"Fastest gas = lightest molar mass = lowest density (d = PM/RT). A peaks at the highest speed."},
+{s:"HW 7",n:14,q:"Which of the following statements is TRUE?",o:["The smaller a gas particle, the slower it will effuse.","At a given temperature, lighter gas particles travel more slowly than heavier gas particles.","At low temperatures, intermolecular forces become important and the pressure of a gas will be higher than predicted by the ideal gas law.","The higher the temperature, the higher the average kinetic energy of the sample.","None of the above statements is true."],a:3,w:"KE ∝ T. A and B are backwards; attractions make real P lower, not higher (C)."},
+{s:"HW 7",n:15,q:"Which statement is false?",o:["Molecules of greater mass have a lower average speed than those of less mass at the same temperature.","Molecules of a gas undergo many collisions with each other and the container walls.","The average kinetic energies of molecules from samples of different \"ideal\" gases are the same at the same temperature.","All molecules of an ideal gas have the same kinetic energy at constant temperature.","The molecules of an ideal gas are relatively far apart."],a:3,w:"Only the AVERAGE KE is fixed by T. Individual molecules have a spread of speeds and energies."},
+{s:"HW 7",n:16,q:"The molecules of different samples of an ideal gas have the same average kinetic energies, at the same",o:["temperature.","pressure.","volume.","density."],a:0,w:"Average KE depends only on T (in K)."},
+{s:"HW 7",n:17,q:"What is the pressure of the gas trapped in the apparatus when the atmospheric pressure is 720 mmHg? (Gas on the left arm, air on the open right arm; mercury on the gas side stands 12 mm higher than on the open side.)",o:["708 mmHg","12 mmHg","760 mmHg","732 mmHg","720 mmHg"],a:0,w:"Mercury pushed up toward the gas → the gas is weaker than air: 720 − 12 = 708 mmHg."},
+{s:"HW 7",n:18,q:"Which of these properties is/are characteristic(s) of gases?",o:["Relatively large distances between molecules","Formation of homogeneous mixtures regardless of the nature of gases","High compressibility","A and B.","A, B, and C."],a:4,w:"All three are true: mostly empty space, gases always mix completely, and they compress easily."},
+{s:"HW 7",n:19,q:"Which gas has molecules with the greatest average molecular speed at 25 °C?",o:["Ar","N₂","Kr","CH₄","CO₂"],a:3,w:"Same T → lightest is fastest. CH₄ = 16 g/mol is the lightest."},
+{s:"HW 7",n:20,q:"Which of these gas molecules has the highest average kinetic energy at 25 °C?",o:["O₂","H₂","Cl₂","N₂","All the gases have the same average kinetic energy."],a:4,w:"Same T → same average KE, regardless of mass."},
+{s:"HW 8",n:11,q:"If the pressure of a gas sample is tripled and the absolute temperature is quadrupled, by what factor will the volume of the sample change?",o:["4","4/3","3/4","1/3","12"],a:1,w:"V ∝ T/P = 4/3."},
+{s:"HW 8",n:12,q:"What is the pressure (mmHg) of the gas trapped in a closed-tube mercury manometer (vacuum at the top) if atmospheric pressure is 751 mmHg and h = 17.3 cm?",o:["173 mmHg","473 mmHg","373 mmHg","273 mmHg","None of the Above"],a:0,w:"Closed tube: P_gas = h = 17.3 cm = 173 mmHg. Atmospheric pressure is a distractor."},
+{s:"HW 8",n:13,q:"Which of the following wavelengths of electromagnetic radiation has the highest energy?",o:["225 nm","2.50 × 10⁻⁵ m","450. nm","8.40 × 10⁻⁷ m","3.50 × 10⁻⁹ m"],a:4,w:"Shortest λ = highest energy. 3.50×10⁻⁹ m = 3.5 nm, the shortest."},
+{s:"HW 8",n:14,q:"If a hydrogen atom and a helium atom are traveling at the same speed,",o:["the wavelength of the hydrogen atom will be roughly equal to the wavelength of the helium atom.","the wavelength of the helium atom will be about 2 times longer than the wavelength of the hydrogen atom.","the wavelength of the hydrogen atom will be about 2 times longer than the wavelength of the helium.","the wavelength of the helium atom will be about 4 times longer than the wavelength of the hydrogen atom.","the wavelength of the hydrogen atom will be about 4 times longer than the wavelength of the helium atom."],a:4,w:"λ = h/mv. Same v, He is 4× heavier → H's λ is 4× longer."},
+{s:"HW 8",n:15,q:"In a wave diagram, (a) is the distance from one crest to the next and (b) is the height of a crest above the center line. Which is correct?",o:["(a) is amplitude and (b) is wavelength","(a) is amplitude and (b) is frequency","(a) is wavelength and (b) is frequency","(a) is wavelength and (b) is amplitude","(a) is frequency and (b) is amplitude"],a:3,w:"Crest-to-crest = wavelength. Height = amplitude."},
+{s:"HW 8",n:16,q:"If a hydrogen atom and a helium atom have the same kinetic energy,",o:["the wavelength of the helium atom will be about 2 times longer than the wavelength of the hydrogen atom.","the wavelength of the hydrogen atom will be roughly equal to the wavelength of the helium atom.","the wavelength of the helium atom will be about 4 times longer than the wavelength of the hydrogen atom.","the wavelength of the hydrogen atom will be about 2 times longer than the wavelength of the helium.","the wavelength of the hydrogen atom will be about 4 times longer than the wavelength of the helium atom."],a:3,w:"Same KE → mv = √(2m·KE), so λ ∝ 1/√m. √4 = 2 → H's λ is 2× longer."},
+{s:"HW 8",n:17,q:"Which one of the following sets of quantum numbers is not possible? (n, l, mₗ, mₛ)  A: 4, 3, −2, +½ · B: 3, 0, 1, −½ · C: 3, 0, 0, +½ · D: 2, 1, 1, −½ · E: 2, 0, 0, +½",o:["A","B","C","D","E"],a:1,w:"l = 0 allows only mₗ = 0. Set B has mₗ = 1."},
+{s:"HW 8",n:18,q:"Which one of the following sets of quantum numbers represents an electron with the highest energy?",o:["n = 5, l = 0, mₗ = 0, mₛ = +½","n = 4, l = 2, mₗ = −1, mₛ = −½","n = 4, l = 1, mₗ = 0, mₛ = −½","n = 4, l = 0, mₗ = 0, mₛ = +½","n = 3, l = 2, mₗ = −2, mₛ = +½"],a:1,w:"Name them: 5s, 4d, 4p, 4s, 3d. Fill order … 4s 3d 4p 5s 4d → 4d is last = highest."},
+{s:"HW 8",n:19,q:"List in order of increasing energy:  I. n = 4, l = 1, mₗ = 1, mₛ = +½  II. n = 3, l = 2, mₗ = −1, mₛ = +½  III. n = 4, l = 0, mₗ = 0, mₛ = +½",o:["I < III < II","I < II < III","III < II < I","II < III < I","III < I < II"],a:2,w:"I = 4p, II = 3d, III = 4s. Order 4s < 3d < 4p → III < II < I."},
+{s:"HW 8",n:20,q:"A possible set of quantum numbers to describe an electron in a 5p subshell is",o:["n = 5, l = 1, mₗ = 0, mₛ = +½","n = 4, l = 0, mₗ = 0, mₛ = −½","n = 3, l = 1, mₗ = 1, mₛ = −½","n = 5, l = 0, mₗ = 0, mₛ = +½","n = 5, l = 2, mₗ = 2, mₛ = +½"],a:0,w:"5p → n = 5, l = 1 (p). mₗ = 0 is allowed."},
+{s:"HW 9",n:11,q:"Which one of the following is not isoelectronic with Kr?",o:["Sr²⁺","Br⁻","As³⁺","Se²⁻","Rb⁺"],a:2,w:"Kr has 36 e⁻. As³⁺ = 33 − 3 = 30. The rest all have 36."},
+{s:"HW 9",n:12,q:"How many 3d electrons does an Fe³⁺ ion have?",o:["9","4","3","5","6"],a:3,w:"Fe [Ar]4s²3d⁶ → lose 4s² first, then one 3d → [Ar]3d⁵."},
+{s:"HW 9",n:13,q:"Which of the following ground-state ions has unpaired electrons?",o:["V⁵⁺","P³⁻","Sc²⁺","S²⁺ (likely a typo for S²⁻)","Mg²⁺"],a:2,w:"Sc²⁺ = [Ar]3d¹, one unpaired. The others are noble-gas configurations. (S²⁺ as printed would be 3s²3p², also unpaired, so the intended ion is S²⁻.)"},
+{s:"HW 9",n:14,q:"Arrange the following ions in order of increasing ionic radius: K⁺, P³⁻, S²⁻, Cl⁻",o:["P³⁻ < S²⁻ < Cl⁻ < K⁺","K⁺ < Cl⁻ < S²⁻ < P³⁻","Cl⁻ < S²⁻ < K⁺ < P³⁻","K⁺ < P³⁻ < S²⁻ < Cl⁻","Cl⁻ < S²⁻ < P³⁻ < K⁺"],a:1,w:"All have 18 e⁻. More protons pulls tighter: K⁺ (19 p) smallest, P³⁻ (15 p) biggest."},
+{s:"HW 9",n:15,q:"Which element has this pattern for its first six ionization energies? (I₁–I₄ rise gradually, then a large jump at I₅, I₆ higher still.)",o:["Al","Ca","Se","P","Si"],a:4,w:"4 IEs before the jump → 4 valence e⁻ → group 14 → Si."},
+{s:"HW 9",n:16,q:"The successive ionization energies of a certain element are I₁ = 589.5, I₂ = 1145, I₃ = 4900, I₄ = 6500, I₅ = 8100 kJ/mol. This pattern suggests that the unknown element is",o:["Si","S","K","Ca","As"],a:3,w:"Big jump after I₂ → 2 valence e⁻ → group 2 → Ca."},
+{s:"HW 9",n:17,q:"Which of the following atoms has the greatest electron affinity (largest positive value)?",o:["Ga","Li","Br","S","P"],a:2,w:"Halogens want an electron most. Br is the only halogen."},
+{s:"HW 9",n:18,q:"What are the products of the following reaction? 2 Li(s) + 2 H₂O(l) →",o:["2 LiOH(aq) + H₂(g)","LiO₂(s) + 2 H₂(g)","Li₂O₂(s) + 2 H₂(g)","2 Li(s) + 2 H₂O(l)","2 Li₂O(s) + 2 H₂(g)"],a:0,w:"Alkali metal + water → metal hydroxide + hydrogen gas."},
+{s:"HW 9",n:19,q:"If the radius of atom X is greater than the radius of atom Y, then it is also likely that",o:["X has a larger effective nuclear charge than Y does.","X has a larger first ionization energy than Y does.","X has a larger electron affinity than Y does.","X has greater metallic character than Y does.","X is a poorer conductor of electricity than Y when in the solid state."],a:3,w:"Bigger atom → holds electrons loosely → more metallic. A, B, C all go the other way."},
+{s:"HW 9",n:20,q:"The second ionization energy of Mg is ____ than its first ionization energy, and is ____ than the second ionization energy of Na.",o:["higher, higher","lower, higher","lower, lower","higher, lower"],a:3,w:"I₂ > I₁ always. Na's 2nd electron is a core electron (huge), Mg's 2nd is still valence → Mg I₂ is lower."},
+{s:"Quantum set",n:1,q:"Which of the following statements is TRUE?",o:["Atoms are roughly spherical because when all of the different shaped orbitals are overlapped, they take on a spherical shape.","We can sometimes know the exact location and speed of an electron at the same time.","An electron has a well-defined position.","All orbitals in a given atom are roughly the same size.","Since electrons have mass, we must always consider them to have particle properties and never wavelike properties."],a:0,w:"B and C break the uncertainty principle; orbitals grow with n (D); electrons act as waves too (E)."},
+{s:"Quantum set",n:2,q:"Which one of the following sets of quantum numbers is not possible? (n, l, mₗ, mₛ)  A: 4, 3, −2, +½ · B: 3, 2, −3, −½ · C: 3, 0, 0, +½ · D: 4, 1, 1, −½ · E: 2, 0, 0, +½",o:["D","C","E","B","A"],a:3,w:"Set B: l = 2 allows mₗ −2…+2, not −3. Careful: set B is answer choice D."},
+{s:"Quantum set",n:3,q:"Which one of the following sets of quantum numbers represents an electron with the highest energy?",o:["n = 4, l = 1, mₗ = 0, mₛ = −½","n = 5, l = 0, mₗ = 0, mₛ = +½","n = 3, l = 2, mₗ = −2, mₛ = +½","n = 4, l = 0, mₗ = 0, mₛ = +½","n = 4, l = 2, mₗ = −1, mₛ = −½"],a:4,w:"4p, 5s, 3d, 4s, 4d. 4d fills last → highest."},
+{s:"Quantum set",n:4,q:"Which of the following electronic transitions is consistent with an increase in energy?",o:["From a 4f subshell to a 6s subshell","From a 5d subshell to a 6s subshell","From a 4d subshell to a 5s subshell","From a 5p subshell to a 4d subshell","From a 4s subshell to a 3d subshell"],a:4,w:"Increase = moving to a later subshell in the fill order. 4s → 3d goes later; the others go earlier."},
+{s:"Quantum set",n:5,q:"Which element has the ground-state electron configuration [Xe]6s²4f¹⁴5d¹⁰?",o:["Lu","Cd","Au","Hg","Lr"],a:3,w:"54 + 2 + 14 + 10 = 80 → Hg."},
+{s:"Quantum set",n:6,q:"The quantum numbers n = 3, l = 1, mₗ = 0, mₛ = +½ represent an electron in a ____ subshell.",o:["3s","None of the above","3p","3f","3d"],a:2,w:"n = 3, l = 1 (p) → 3p."},
+{s:"Quantum set",n:7,q:"The quantum numbers n = 4, l = 1, mₗ = 1, mₛ = +½ represent an electron in a ____ subshell.",o:["3s","4p","3p","4s","None of the above"],a:1,w:"n = 4, l = 1 (p) → 4p."},
+{s:"HW 10",n:11,q:"Identify the number of bonding pairs and lone pairs of electrons in carbon dioxide.",o:["4 bonding pairs and 2 lone pairs", "2 bonding pairs and 4 lone pairs", "4 bonding pairs and 1 lone pair", "2 bonding pairs and 2 lone pairs", "4 bonding pairs and 4 lone pairs"],a:4,w:"O=C=O: two double bonds = 4 bonding pairs; each O has 2 lone pairs = 4. Check 8 pairs × 2 = 16 e⁻."},
+{s:"HW 10",n:12,q:"Choose the best Lewis structure for OCl₂.",o:["Cl–O–Cl, all single bonds, O with 2 lone pairs, each Cl with 3", "Cl=O=Cl", "Cl=O–Cl", "Cl=O=Cl with no lone pairs on O", "Cl–O=Cl"],a:0,w:"20 e⁻, O in the middle, two single bonds, every formal charge 0. Double bonds would overload Cl."},
+{s:"HW 10",n:13,q:"Give the number of valence electrons for XeCl₄.",o:["36", "34", "38", "32", "40"],a:0,w:"Xe 8 + 4 × 7 = 36."},
+{s:"HW 10",n:14,q:"Give the number of valence electrons for IF₅.",o:["46", "42", "38", "44", "40"],a:1,w:"I 7 + 5 × 7 = 42."},
+{s:"HW 10",n:15,q:"Choose the best Lewis structure for ICl₅.",o:["I with one I=Cl double bond and four singles, no lone pair on I", "Five I–Cl single bonds, one lone pair on I, 3 lone pairs on each Cl", "Two I=Cl double bonds, Cl's short of lone pairs", "One double bond, four singles, odd dots on the top Cl", "Two double bonds plus three singles"],a:1,w:"42 e⁻: 5 singles (10) + 3 pairs on each Cl (30) = 40; last 2 e⁻ = lone pair on I. All FC 0. Square pyramidal."},
+{s:"HW 10",n:16,q:"Choose the best Lewis structure for SO₄²⁻.",o:["Four S–O singles plus an extra lone pair on S", "Four S–O single bonds, every O with 3 lone pairs", "Two S=O (top/bottom) and two S–O, double-bonded O's with 2 lone pairs", "Two S=O (left/right), but a single-bonded O drawn with only 2 lone pairs", "Two S=O, top O drawn with only 1 lone pair"],a:2,w:"Claude's call (no HW 10 key): C minimizes formal charge (S 0, two O −1), the textbook's 'best'. B is the octet form (S +2); some instructors accept it. A is 34 e⁻; D and E break octets."},
+{s:"HW 10",n:17,q:"Draw the Lewis structure for NO₃⁻ including any valid resonance structures. Describe the resonance hybrid.",o:["Three N–O bonds equivalent to 1⅔ bonds", "Three N–O bonds equivalent to 1⅓ bonds", "Three N=O double bonds", "Three N–O single bonds", "One N–O single bond and two N=O double bonds"],a:1,w:"3 resonance forms, each with one N=O. 4 bonds spread over 3 positions = 1⅓ each, all equal."},
+{s:"HW 10",n:18,q:"Which resonance structure for OCN⁻ will contribute most to the correct structure of OCN⁻?",o:["O=C=N, one lone pair on O, two on C, one on N", "O–C≡N, three lone pairs on O and one on N", "O=C=N, two lone pairs on O and two on N", "O≡C–N, one lone pair on O and three on N", "They all contribute equally"],a:1,w:"B: FC O −1, C 0, N 0. C: N −1. Tie-break: negative charge on the most electronegative atom (O). D has +1/−2."},
+{s:"HW 10",n:19,q:"The Lewis structure of phosphoric acid contains",o:["4 double bonds and two single bonds", "2 double bonds, 5 single bonds, and 4 lone pairs", "1 double bond, 6 single bonds, and 8 lone pairs", "2 double bonds and 4 single bonds", "6 double bonds, 1 single bond, and 8 lone pairs"],a:2,w:"P=O, 3 P–O, 3 O–H = 1 double + 6 single. Lone pairs: 2 on =O + 2 on each of 3 OH = 8. 32 e⁻ ✓."},
+{s:"HW 10",n:20,q:"Which compound has the longest carbon–carbon bond length?",o:["CH₃CH₃", "CH₂CH₂", "HCCH", "All bond lengths are the same."],a:0,w:"Ethane is C–C single. Single > double > triple in length."},
+{s:"HW 11",n:11,q:"Place in order of decreasing bond length: H–F, H–I, H–Br, H–Cl.",o:["H–I > H–Cl > H–F > H–Br", "H–I > H–Br > H–Cl > H–F", "H–F > H–Cl > H–Br > H–I", "H–Cl > H–Br > H–F > H–I", "H–F > H–I > H–Cl > H–Br"],a:1,w:"Bigger halogen = longer bond: I > Br > Cl > F."},
+{s:"HW 11",n:12,q:"Place in order of decreasing X–O bond length: SiO₃²⁻, CO₂, CO₃²⁻.",o:["SiO₃²⁻ > CO₃²⁻ > CO₂", "CO₃²⁻ > SiO₃²⁻ > CO₂", "CO₂ > CO₃²⁻ > SiO₃²⁻", "CO₂ > SiO₃²⁻ > CO₃²⁻", "CO₃²⁻ > CO₂ > SiO₃²⁻"],a:0,w:"Si bigger than C → longest. CO₃²⁻ order 1⅓ vs CO₂ order 2 → CO₂ shortest."},
+{s:"HW 11",n:13,q:"Give the molecular geometry and number of electron groups for XeF₂.",o:["T-shaped, 5 electron groups", "square planar, 6 electron groups", "seesaw, 5 electron groups", "linear, 5 electron groups", "octahedral, 6 electron groups"],a:3,w:"2 bonds + 3 lone pairs = 5 groups; lone pairs take the equator → linear."},
+{s:"HW 11",n:14,q:"Give the molecular geometry and number of electron groups for BrF₅.",o:["T-shaped, 5 electron groups", "square planar, 6 electron groups", "seesaw, 5 electron groups", "square pyramidal, 6 electron groups", "octahedral, 6 electron groups"],a:3,w:"5 bonds + 1 lone pair = 6 groups → square pyramidal."},
+{s:"HW 11",n:15,q:"Molecule ClC(=O)–CH₂–NH₂: geometry at atom 1 (the C=O carbon), atom 2 (the CH₂ carbon), atom 3 (the N with a lone pair).",o:["1 tetrahedral, 2 tetrahedral, 3 trigonal planar", "1 trigonal planar, 2 tetrahedral, 3 tetrahedral", "1 trigonal planar, 2 tetrahedral, 3 trigonal pyramidal", "1 trigonal planar, 2 trigonal pyramidal, 3 trigonal pyramidal", "1 tetrahedral, 2 tetrahedral, 3 tetrahedral"],a:2,w:"C=O carbon: 3 groups → trigonal planar. CH₂: 4 singles → tetrahedral. N: 3 bonds + 1 LP → trigonal pyramidal."},
+{s:"HW 11",n:16,q:"Place in order of increasing X–Se–X bond angle: SeO₂, SeF₆, SeCl₂.",o:["SeF₆ < SeCl₂ < SeO₂", "SeO₂ < SeCl₂ < SeF₆", "SeCl₂ < SeO₂ < SeF₆", "SeF₆ < SeO₂ < SeCl₂", "SeCl₂ < SeF₆ < SeO₂"],a:0,w:"SeF₆ 90°; SeCl₂ 4 groups bent (<109.5°); SeO₂ 3 groups bent (~119°)."},
+{s:"HW 11",n:17,q:"How many are polar? BrF₃, CS₂, SF₄, SO₃",o:["1", "0", "2", "3", "4"],a:2,w:"Polar: BrF₃ (T-shaped), SF₄ (seesaw). Nonpolar: CS₂ (linear), SO₃ (trigonal planar)."},
+{s:"HW 11",n:18,q:"How many are polar? PCl₅, COS, XeO₃, SeBr₂",o:["0", "3", "2", "4", "1"],a:1,w:"Polar: COS (O ≠ S), XeO₃ (pyramidal), SeBr₂ (bent). PCl₅ symmetric."},
+{s:"HW 11",n:19,q:"A molecule that is sp³d² hybridized and square planar has ___ bonding groups and ___ lone pairs on the central atom.",o:["2, 3", "5, 1", "3, 2", "4, 1", "4, 2"],a:4,w:"sp³d² = 6 groups; square planar shows 4 atoms → 4 bonding + 2 lone pairs."},
+{s:"HW 11",n:20,q:"Give the hybridization for the S in SO₃.",o:["sp³d", "sp", "sp³", "sp³d²", "sp²"],a:4,w:"3 electron groups, no lone pair on S → sp²."}
+];
+</script>
+<script>
+(function(){
+  var views={mcq:'mcq-view',keys:'keys-view',notes:'notes-view'};
+  function show(k){ if(!views[k]) k='mcq'; Object.keys(views).forEach(function(v){ document.getElementById(views[v]).hidden=(v!==k); var b=document.getElementById('tab-'+v); if(b) b.setAttribute('aria-pressed',String(v===k)); }); }
+  Object.keys(views).forEach(function(v){ var b=document.getElementById('tab-'+v); if(b) b.addEventListener('click',function(){ location.hash=v; show(v); }); });
+  window.addEventListener('hashchange',function(){ show(location.hash.slice(1)); }); show(location.hash.slice(1));
+  var L='ABCDE', sel=document.getElementById('mcq-set'), ord=document.getElementById('mcq-order'), drill=document.getElementById('drill'), list=document.getElementById('mcq-list');
+  var mD=document.getElementById('mode-drill'), mL=document.getElementById('mode-list');
+  var deck=[], i=0, score=0, misses=[];
+  function pool(){ var s=sel.value; return MCQ.filter(function(q){ return !s||q.s===s; }); }
+  function shuffle(a){ a=a.slice(); if(ord.value==='in') return a; for(var k=a.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=a[k]; a[k]=a[j]; a[j]=t; } return a; }
+  function el(t,c,txt){ var e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e; }
+  function start(qs){ deck=shuffle(qs); i=0; score=0; misses=[]; render(); }
+  function render(){
+    drill.innerHTML='';
+    var card=el('div','qcard');
+    if(i>=deck.length){
+      card.appendChild(el('p','qtext','Score: '+score+' / '+deck.length+(deck.length?' ('+Math.round(100*score/deck.length)+'%)':'')));
+      if(misses.length){ var ml=el('div'); misses.forEach(function(q){ ml.appendChild(el('div',null,q.s+' #'+q.n+': '+L[q.a]+') '+q.o[q.a])); }); card.appendChild(ml); }
+      var nav=el('div','nav');
+      if(misses.length){ var b1=el('button','primary','Drill my misses ('+misses.length+')'); b1.type='button'; var m=misses.slice(); b1.onclick=function(){ start(m); }; nav.appendChild(b1); }
+      var b2=el('button',misses.length?'':'primary','Start over'); b2.type='button'; b2.onclick=function(){ start(pool()); }; nav.appendChild(b2);
+      card.appendChild(nav); drill.appendChild(card); return;
+    }
+    var q=deck[i];
+    var meta=el('div','qmeta'); meta.appendChild(el('span',null,'Question '+(i+1)+' of '+deck.length+' · '+q.s+' #'+q.n)); meta.appendChild(el('span',null,'Score '+score+' / '+i)); card.appendChild(meta);
+    card.appendChild(el('p','qtext',q.q));
+    var opts=el('div','opts'), btns=[];
+    q.o.forEach(function(t,k){ var b=el('button','qbtn'); b.type='button'; b.appendChild(el('span','L',L[k]+')')); b.appendChild(el('span',null,t)); b.onclick=function(){ answer(k); }; btns.push(b); opts.appendChild(b); });
+    card.appendChild(opts);
+    var after=el('div'); after.style.display='grid'; after.style.gap='10px'; card.appendChild(after);
+    function answer(k){
+      btns.forEach(function(b,j){ b.disabled=true; if(j===q.a) b.classList.add('right'); });
+      if(k===q.a) score++; else { btns[k].classList.add('wrong'); misses.push(q); }
+      after.appendChild(el('p','why',(k===q.a?'Correct. ':'Answer: '+L[q.a]+'. ')+q.w));
+      var nav=el('div','nav'), n=el('button','primary',i+1<deck.length?'Next':'See score'); n.type='button'; n.onclick=function(){ i++; render(); }; nav.appendChild(n); after.appendChild(nav); n.focus();
+    }
+    drill.appendChild(card);
+  }
+  function renderList(){
+    list.innerHTML=''; var wrap=el('div','qlist');
+    pool().forEach(function(q){ var c=el('div','qcard'); c.appendChild(el('div','qmeta',q.s+' #'+q.n)); c.appendChild(el('p','qtext',q.q));
+      q.o.forEach(function(t,k){ c.appendChild(el('div','opt'+(k===q.a?' right':''),L[k]+') '+t+(k===q.a?'  ✓':''))); });
+      c.appendChild(el('p','why',q.w)); wrap.appendChild(c); });
+    list.appendChild(wrap);
+  }
+  function mode(m){ var d=m==='drill'; drill.hidden=!d; list.hidden=d; mD.setAttribute('aria-pressed',String(d)); mL.setAttribute('aria-pressed',String(!d)); if(!d) renderList(); }
+  mD.onclick=function(){ mode('drill'); }; mL.onclick=function(){ mode('list'); };
+  sel.onchange=function(){ start(pool()); if(!list.hidden) renderList(); };
+  ord.onchange=function(){ start(pool()); };
+  start(pool());
+  // answer list
+  var al=document.getElementById('alist'), last='';
+  MCQ.forEach(function(q){
+    if(q.s!==last){ al.appendChild(el('h3',null,q.s)); last=q.s; }
+    var r=el('div','ar'); r.appendChild(el('span','n','#'+q.n));
+    var t=el('span','t'); var qq=q.q.length>70?q.q.slice(0,68)+'…':q.q; t.appendChild(document.createTextNode(qq+' → ')); t.appendChild(el('b',null,q.o[q.a])); r.appendChild(t);
+    r.appendChild(el('span','L',L[q.a])); al.appendChild(r);
+  });
+})();
+</script>
+</body>
+</html>
